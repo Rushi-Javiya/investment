@@ -6,6 +6,16 @@ The **Analysis** screen covers XIRR by asset type and person, net worth month by
 
 See [PLAN.md](PLAN.md) for the research, roadmap and design decisions.
 
+## Screenshots
+
+The screenshots use the synthetic demo statements in `tests/fixtures/demo` (people "Me" and "Dad"). Live prices come from the free public sources listed below, so the numbers move.
+
+| Overview | Holdings |
+| --- | --- |
+| ![Overview](docs/screenshots/overview.png) | ![Holdings](docs/screenshots/holdings.png) |
+| **Analysis** | **Sectors & exposure** |
+| ![Analysis](docs/screenshots/analysis.png) | ![Sectors and exposure](docs/screenshots/exposure.png) |
+
 ## Using it
 
 1. Install with `dist/Family Portfolio Setup <version>.exe`. Windows SmartScreen will warn because the installer isn't code-signed; choose **More info → Run anyway**.
