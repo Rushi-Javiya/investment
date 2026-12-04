@@ -16,6 +16,14 @@ The screenshots use the synthetic demo statements in `tests/fixtures/demo` (peop
 | **Analysis** | **Sectors & exposure** |
 | ![Analysis](docs/screenshots/analysis.png) | ![Sectors and exposure](docs/screenshots/exposure.png) |
 
+## Tech stack
+
+- **App:** Electron, React 19, TypeScript, Tailwind CSS, TanStack Query, Chart.js, built with electron-vite and packaged with electron-builder.
+- **Data:** SQLite with Drizzle ORM and SQL migrations, encrypted with SQLite3MultipleCiphers (ChaCha20), key stored with Windows DPAPI.
+- **Importers:** CAS PDFs through [casparser](https://github.com/codereverser/casparser) (bundled as an exe), Zerodha, Groww and INDmoney files, and fund house portfolio spreadsheets, all mapped to one `ImportBundle` shape.
+- **Maths:** FIFO cost basis and tax lots, XIRR (Newton-Raphson with a bisection fallback), look-through exposure of funds and ETFs.
+- **Quality:** Vitest unit and database integration tests (252 passing), a UI smoke test that clicks through every screen, and a GitHub Actions workflow for typecheck and tests.
+
 ## Using it
 
 1. Install with `dist/Family Portfolio Setup <version>.exe`. Windows SmartScreen will warn because the installer isn't code-signed; choose **More info → Run anyway**.
