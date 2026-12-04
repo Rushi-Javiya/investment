@@ -4,6 +4,19 @@
   "version": "0.9.0",
   "description": "Local desktop tracker for family investments (stocks, MFs, US stocks, EPF, NPS, insurance)",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rushi-Javiya/investment.git"
+  },
+  "keywords": [
+    "electron",
+    "typescript",
+    "react",
+    "sqlite",
+    "drizzle",
+    "portfolio-tracker",
+    "encrypted"
+  ],
   "main": "./out/main/index.js",
   "type": "module",
   "scripts": {
