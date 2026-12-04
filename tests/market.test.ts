@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { openDatabase, schema, type Db } from '../src/main/db'
 import { persistBundle } from '../src/main/importers/bundle'
 import { mapCasJson, type DepositoryCas } from '../src/main/importers/cas'
@@ -316,6 +316,7 @@ beforeEach(() => {
   persistBundle(db, { personId: 1, kind: 'CAS_PDF', fileName: 'cas.pdf', bundle: mapCasJson(cas) })
 })
 afterEach(() => {
+  vi.useRealTimers()
   close()
   rmSync(dir, { recursive: true, force: true })
 })
@@ -423,6 +424,8 @@ describe('MarketData.refresh', () => {
   })
 
   it('estimates dividends from units held before each ex-date, net of US withholding', async () => {
+    // The trailing-12-months outlook depends on today's date, so pin the clock to when the fixtures were written.
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-10-10T12:00:00Z') })
     svc.addManualTransaction({
       personId: 1,
       platform: 'INDMONEY',
