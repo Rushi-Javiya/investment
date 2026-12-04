@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # The SQLite package ships prebuilt binaries, so skip the native rebuild and the Electron download.
+      - run: npm ci --ignore-scripts
       - run: npm run typecheck
       - run: npm test
