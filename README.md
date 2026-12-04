@@ -1,5 +1,7 @@
 # Family Portfolio
 
+[![CI](https://github.com/Rushi-Javiya/investment/actions/workflows/ci.yml/badge.svg)](https://github.com/Rushi-Javiya/investment/actions/workflows/ci.yml)
+
 A Windows desktop app that keeps the family's investments in one encrypted database on this computer: Zerodha, Groww and INDmoney stocks, US stocks, mutual funds, ETFs, NPS, EPF, insurance, and everything else under **Other assets**: bank and post office deposits (FD, RD, NSC, KVP, SCSS, MIS, RBI bonds), PPF and Sukanya Samriddhi, bonds and NCDs, Sovereign Gold Bonds, gold and silver, property, crypto, savings accounts and anything else. Prices update live from free public sources. There's no server and no cloud account.
 
 The **Analysis** screen covers XIRR by asset type and person, net worth month by month, income by financial year, the next 12 months of payouts and maturities, a maturity ladder, liquidity, concentration and the biggest winners and losers.
